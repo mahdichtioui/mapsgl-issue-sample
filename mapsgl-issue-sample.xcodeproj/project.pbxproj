@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		6E49FEBF2EC35CAE00CA24C9 /* MapboxMaps in Frameworks */ = {isa = PBXBuildFile; productRef = 6E49FEBE2EC35CAE00CA24C9 /* MapboxMaps */; };
+		6E49FEC22EC35D4C00CA24C9 /* MapsGL in Frameworks */ = {isa = PBXBuildFile; productRef = 6E49FEC12EC35D4C00CA24C9 /* MapsGL */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		6E49FEAF2EC35B3F00CA24C9 /* mapsgl-issue-sample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "mapsgl-issue-sample.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -23,6 +28,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6E49FEC22EC35D4C00CA24C9 /* MapsGL in Frameworks */,
+				6E49FEBF2EC35CAE00CA24C9 /* MapboxMaps in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,6 +72,8 @@
 			);
 			name = "mapsgl-issue-sample";
 			packageProductDependencies = (
+				6E49FEBE2EC35CAE00CA24C9 /* MapboxMaps */,
+				6E49FEC12EC35D4C00CA24C9 /* MapsGL */,
 			);
 			productName = "mapsgl-issue-sample";
 			productReference = 6E49FEAF2EC35B3F00CA24C9 /* mapsgl-issue-sample.app */;
@@ -94,6 +103,10 @@
 			);
 			mainGroup = 6E49FEA62EC35B3E00CA24C9;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				6E49FEBD2EC35CAE00CA24C9 /* XCRemoteSwiftPackageReference "mapbox-maps-ios" */,
+				6E49FEC02EC35D4C00CA24C9 /* XCRemoteSwiftPackageReference "mapsgl-apple-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 6E49FEB02EC35B3F00CA24C9 /* Products */;
 			projectDirPath = "";
@@ -270,13 +283,14 @@
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TARGETED_DEVICE_FAMILY = 1;
 				XROS_DEPLOYMENT_TARGET = 26.1;
 			};
 			name = Debug;
@@ -312,13 +326,14 @@
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TARGETED_DEVICE_FAMILY = 1;
 				XROS_DEPLOYMENT_TARGET = 26.1;
 			};
 			name = Release;
@@ -345,6 +360,38 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		6E49FEBD2EC35CAE00CA24C9 /* XCRemoteSwiftPackageReference "mapbox-maps-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/mapbox/mapbox-maps-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 11.0.0;
+			};
+		};
+		6E49FEC02EC35D4C00CA24C9 /* XCRemoteSwiftPackageReference "mapsgl-apple-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/vaisala-xweather/mapsgl-apple-sdk";
+			requirement = {
+				kind = exactVersion;
+				version = 1.2.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		6E49FEBE2EC35CAE00CA24C9 /* MapboxMaps */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6E49FEBD2EC35CAE00CA24C9 /* XCRemoteSwiftPackageReference "mapbox-maps-ios" */;
+			productName = MapboxMaps;
+		};
+		6E49FEC12EC35D4C00CA24C9 /* MapsGL */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6E49FEC02EC35D4C00CA24C9 /* XCRemoteSwiftPackageReference "mapsgl-apple-sdk" */;
+			productName = MapsGL;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 6E49FEA72EC35B3E00CA24C9 /* Project object */;
 }
